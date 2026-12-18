@@ -1,0 +1,32 @@
+{
+  "name": "vundu-docker-studio",
+  "version": "0.0.3",
+  "description": "A visual, passkey-protected management studio for Docker, for people who don't code.",
+  "author": "MindFarter (https://github.com/MindFarter)",
+  "license": "MIT",
+  "homepage": "https://github.com/MindFarter/vundu-docker-studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MindFarter/vundu-docker-studio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/MindFarter/vundu-docker-studio/issues"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "tools": "bash scripts/fetch-tools.sh",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "14.2.0",
+    "@simplewebauthn/server": "14.2.1",
+    "dockerode": "5.0.1",
+    "express": "5.3.0",
+    "ssh2": "1.17.0"
+  }
+}

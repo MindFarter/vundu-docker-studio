@@ -1,0 +1,19 @@
+# Start with:  docker compose up -d --build     then open http://localhost:3000
+# Anyone who can open this page controls Docker on this machine. Keep it on 127.0.0.1 or behind HTTPS.
+services:
+  studio:
+    build: .
+    container_name: vundu-docker-studio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${PORT:-3000}:3000"   # change to "${PORT:-3000}:3000" only behind HTTPS (see README)
+    environment:
+      PUBLIC_URL: ${PUBLIC_URL:-http://localhost:3000}   # the exact address you type in the browser
+      WORKSPACE: ${STUDIO_WORKSPACE:-/opt/vundu-workspace}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - studio-data:/data                                  # your passkeys live here
+      # Same path inside and outside, so projects made with "kool" can start containers correctly.
+      - ${STUDIO_WORKSPACE:-/opt/vundu-workspace}:${STUDIO_WORKSPACE:-/opt/vundu-workspace}
+volumes:
+  studio-data:
