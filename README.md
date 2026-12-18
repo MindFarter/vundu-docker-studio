@@ -1,4 +1,4 @@
-# Vundu Docker Studio
+# Vundu Docker Studio     [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/MindFarter/vundu-docker-studio)
 
 **Version 0.0.3** · Made by [MindFarter](https://github.com/MindFarter) · [MIT licence](LICENSE) · [Changelog](CHANGELOG.md) · [Interactive floorplan](docs/floorplan.html)
 
